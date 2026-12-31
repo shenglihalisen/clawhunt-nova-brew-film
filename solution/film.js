@@ -107,6 +107,19 @@
     ctx.fillStyle = "#5b3220"; roundRect(-20, 66, 40, 8, 3); ctx.fill();
     // cup tray
     ctx.fillStyle = "#2a1f17"; roundRect(-42, 104, 84, 8, 4); ctx.fill();
+    // pressure gauge + needle
+    ctx.fillStyle = "#0d0a08"; ctx.strokeStyle = rgba(COL.accent, 0.8); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(0, -12, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = COL.accent2; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(7, -19); ctx.stroke();
+    ctx.fillStyle = COL.accent2; ctx.beginPath(); ctx.arc(0, -12, 2, 0, Math.PI * 2); ctx.fill();
+    // power LED
+    ctx.fillStyle = COL.accent2; ctx.beginPath(); ctx.arc(42, -84, 2.5, 0, Math.PI * 2); ctx.fill();
+    // steam wand
+    ctx.strokeStyle = rgba(COL.text, 0.45); ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(56, -40); ctx.lineTo(74, -18); ctx.lineTo(74, 36); ctx.stroke();
+    // crema highlight
+    ctx.fillStyle = rgba(COL.accent, 0.8); roundRect(-16, 68, 32, 3, 1.5); ctx.fill();
     // highlight
     ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 3; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(-50, -92); ctx.lineTo(-50, 78); ctx.stroke();
@@ -265,7 +278,25 @@
         ctx.beginPath(); ctx.arc(640, 300, 312, Math.PI - 0.34, Math.PI + 0.34); ctx.stroke();
         ctx.restore();
       }
+      // temperature scale ticks + extraction stream
+      var st3 = easeOutCubic(seg(t, 12200, 13200));
+      if (st3 > 0) {
+        ctx.save(); ctx.globalAlpha = st3 * 0.7; ctx.strokeStyle = COL.accent2; ctx.lineWidth = 1.5;
+        for (var q = 0; q < 11; q++) {
+          var ty = 174 + q * 10;
+          ctx.beginPath(); ctx.moveTo(236, ty); ctx.lineTo(q % 5 === 0 ? 254 : 246, ty); ctx.stroke();
+        }
+        ctx.strokeStyle = rgba(COL.accent, 0.8); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(640, 410); ctx.lineTo(640, 486); ctx.stroke();
+        ctx.restore();
+      }
     } else if (idx === 3) {
+      var ring = easeOutCubic(seg(t, 19000, 20800));
+      if (ring > 0) {
+        ctx.save(); ctx.globalAlpha = ring * 0.6; ctx.strokeStyle = COL.accent2; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(640, 380, 250, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (t - 18000) / 6000); ctx.stroke();
+        ctx.restore();
+      }
       var a4 = easeOutCubic(seg(t, 18000, 18800));
       if (a4 > 0) {
         ctx.save(); ctx.globalAlpha = a4 * 0.9; ctx.strokeStyle = COL.accent; ctx.lineWidth = 2;
@@ -286,6 +317,18 @@
       if (pp2 > 0) {
         ctx.save(); ctx.globalAlpha = pp2; ctx.strokeStyle = rgba(COL.accent2, 0.65); ctx.lineWidth = 1.5;
         roundRect(640 - 112, 602, 224, 50, 25); ctx.stroke(); ctx.restore();
+      }
+      var beans = easeOutCubic(seg(t, 27000, 28200));
+      if (beans > 0) {
+        ctx.save(); ctx.globalAlpha = beans * 0.45; ctx.fillStyle = COL.accent;
+        [[120, 240], [1160, 220], [180, 600], [1100, 580]].forEach(function (b, bi) {
+          ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(0.4 + bi * 0.5);
+          ctx.beginPath(); ctx.ellipse(0, 0, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = COL.bg; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.stroke();
+          ctx.restore();
+        });
+        ctx.restore();
       }
     }
   }

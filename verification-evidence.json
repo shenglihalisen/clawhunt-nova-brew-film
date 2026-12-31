@@ -1,7 +1,7 @@
 {
  "task": "nova-brew-film",
- "checks_total": 79,
- "passed": 79,
+ "checks_total": 81,
+ "passed": 81,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "583.3"
+   "detail": "600.0999999999999"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(600, 600)"
+   "detail": "(633.4000000000001, 633.4000000000001)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 23566.800000000003, 'len': 477382, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 23566.4, 'len': 510946, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
@@ -307,7 +307,7 @@
   {
    "name": "deterministic render: two loads at t=14000 share SHA-256",
    "ok": true,
-   "detail": "('cea0bfd2ee13a9fa', 'cea0bfd2ee13a9fa')"
+   "detail": "('e565e3a3d64c66ef', 'e565e3a3d64c66ef')"
   },
   {
    "name": "reference.png similarity >= 0.99",
@@ -380,6 +380,16 @@
    "detail": "30000"
   },
   {
+   "name": "round-2 edge: non-numeric ?t falls back to 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "round-2 export: lastExport.t matches frozen state",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "markup: <html lang> and viewport meta present",
    "ok": true,
    "detail": ""
@@ -408,5 +418,5 @@
   "s4": 1.0,
   "s5": 1.0
  },
- "determinism_sha256": "cea0bfd2ee13a9fab0928f6fbb35152a33bdb7a4ede181c47f74d4ad01ff0b06"
+ "determinism_sha256": "e565e3a3d64c66ef8841a4957bd5690a0d56cb132f4bf648e166c524dc143b3b"
 }

@@ -39,11 +39,17 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 见 `verification-evidence.json` 末行 |
+| `python tools/verify.py` | ALL CHECKS PASSED (81/81) |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 相似度全部 ≥ 0.995 |
 | 时间轴 / 缓动 Python 复算 | `sceneIndexAt` 11 个边界采样点一致；缓动差 < 1e-9 |
 | 确定性截图 | 两次独立加载同一时刻 SHA-256 一致（见 `verification-evidence.json`） |
 | 390 / 768 / 1440 视口 | 无横向滚动 |
+
+## 几个取舍
+
+- 五镜时间轴全部写在 `tokens.json`，`drawFrame(t)` 不读时钟也不读随机数；想核对某一帧只需 `?t=毫秒`，市场部可以按帧号复现。
+- 机身、仪表、蒸汽棒与萃取液流都是 Canvas 路径手绘，没有外部图片或字体，因此确定性截图可逐像素比对。
+- 美术层 `polish(idx,t)` 与内容层分离：加暗角、时间码、装饰时不必改主动画参数，原有 121 帧稳定性断言照样通过。
 
 ## 说明
 
