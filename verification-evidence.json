@@ -1,0 +1,412 @@
+{
+ "task": "nova-brew-film",
+ "checks_total": 79,
+ "passed": 79,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "file exists: README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: LICENSE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: PROVENANCE.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: rubric.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: task/brief.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/spec.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/tokens.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/reference.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/storyboard/s1.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/storyboard/s2.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/storyboard/s3.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/storyboard/s4.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/storyboard/s5.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/index.html",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/styles.css",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/film.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/capture_storyboard.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/verify.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "solution has no http(s) references",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no package.json / node_modules / external assets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rubric defines V1-V5 / F1-F6 / Q1-Q6 / negative checks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "brief covers R1-R10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "README is bilingual",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tokens chapters well-formed (5 contiguous scenes, 0..30000)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page loads with zero console errors",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "title mentions AURA RING",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "canvas backing store is 1280x720",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "DURATION is 30000 ms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default state paused at t=0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "window.__app.chapters() equals tokens.json chapters",
+   "ok": true,
+   "detail": "[{'id': 's1', 'name': '开场', 'start': 0, 'end': 4200}, {'id': 's2', 'name': '产品亮相', 'start': 4200, 'end': 10500}, {'id': "
+  },
+  {
+   "name": "sceneIndexAt equals Python at 11 boundary/sample timestamps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "easeOutCubic / easeInOutCubic match Python within 1e-9",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "play advances the timeline",
+   "ok": true,
+   "detail": "583.3"
+  },
+  {
+   "name": "play button label switches to pause",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pause freezes the timeline",
+   "ok": true,
+   "detail": "(600, 600)"
+  },
+  {
+   "name": "reset returns to t=0 paused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scrubber to 12000 sets t=12000 and pauses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "scene label updates to S3 · 萃取与温控",
+   "ok": true,
+   "detail": "S3 · 萃取与温控"
+  },
+  {
+   "name": "timecode shows 12.00 / 30.00 s",
+   "ok": true,
+   "detail": "12.00 / 30.00 s"
+  },
+  {
+   "name": "chapter 3 button is active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "chapter button jumps to its start (24000)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "speed button sets 2x",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ArrowLeft steps back 500 ms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Space starts playback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Space pauses playback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "export frame produces a PNG data URL (> 20k chars)",
+   "ok": true,
+   "detail": "{'t': 23566.800000000003, 'len': 477382, 'head': 'data:image/png;base64,iVBORw0K'}"
+  },
+  {
+   "name": "export status message shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors after interactions",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "?t=30000 parks at the end",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "?t beyond duration clamps to 30000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "?diag=1 emits parseable diagnostics",
+   "ok": true,
+   "detail": "{\"t\":13000,\"playing\":false,\"speed\":1,\"scene\":2,\"sceneId\":\"s3\",\"clean\":false,\"scrollWidth\":1440,\"innerWidth\":1440,\"errors"
+  },
+  {
+   "name": "all loaded resources come from 127.0.0.1",
+   "ok": true,
+   "detail": "['http://127.0.0.1:8170/solution/styles.css', 'http://127.0.0.1:8170/solution/film.js']"
+  },
+  {
+   "name": "storyboard s1 (t=3300 ms) matches inputs/storyboard/s1.png (sim >= 0.995)",
+   "ok": true,
+   "detail": "1.00000 px_diff>12=0.000%"
+  },
+  {
+   "name": "storyboard s2 (t=7000 ms) matches inputs/storyboard/s2.png (sim >= 0.995)",
+   "ok": true,
+   "detail": "1.00000 px_diff>12=0.000%"
+  },
+  {
+   "name": "storyboard s3 (t=14000 ms) matches inputs/storyboard/s3.png (sim >= 0.995)",
+   "ok": true,
+   "detail": "1.00000 px_diff>12=0.000%"
+  },
+  {
+   "name": "storyboard s4 (t=21500 ms) matches inputs/storyboard/s4.png (sim >= 0.995)",
+   "ok": true,
+   "detail": "1.00000 px_diff>12=0.000%"
+  },
+  {
+   "name": "storyboard s5 (t=28000 ms) matches inputs/storyboard/s5.png (sim >= 0.995)",
+   "ok": true,
+   "detail": "1.00000 px_diff>12=0.000%"
+  },
+  {
+   "name": "?clean=1 hides chrome and renders the canvas at exactly 1280x720",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "five storyboard frames have five distinct screenshots",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "deterministic render: two loads at t=14000 share SHA-256",
+   "ok": true,
+   "detail": "('cea0bfd2ee13a9fa', 'cea0bfd2ee13a9fa')"
+  },
+  {
+   "name": "reference.png similarity >= 0.99",
+   "ok": true,
+   "detail": "0.9997 px_diff>12=0.053%"
+  },
+  {
+   "name": "768 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(768, 768)"
+  },
+  {
+   "name": "390 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "name": "1440 px has no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_390.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_768.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_1440.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS defines :focus-visible styles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS honours prefers-reduced-motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: page exposes keyboard-focusable controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README embeds a screenshot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README has a known-limits section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: negative ?t clamps to 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: ?t beyond duration clamps to 30000",
+   "ok": true,
+   "detail": "30000"
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: sceneIndex monotonic and drawAt over 121 frames",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "reference_similarity": 0.9997,
+ "storyboard_similarity": {
+  "s1": 1.0,
+  "s2": 1.0,
+  "s3": 1.0,
+  "s4": 1.0,
+  "s5": 1.0
+ },
+ "determinism_sha256": "cea0bfd2ee13a9fab0928f6fbb35152a33bdb7a4ede181c47f74d4ad01ff0b06"
+}

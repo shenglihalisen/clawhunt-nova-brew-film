@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA BREW · 产品介绍片（代码生成视频）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>NOVA BREW <em>产品介绍片 · CODE-GENERATED FILM</em></h1>
+  </div>
+  <p class="sub">Canvas 2D · 1280×720 · 30 s · 5 分镜 · 确定性渲染</p>
+</header>
+
+<main class="layout">
+  <section class="player">
+    <div class="screen" id="screen">
+      <canvas id="cv" width="1280" height="720" aria-label="NOVA BREW 产品介绍片画布"></canvas>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="ctl-row">
+        <button id="btn-play" class="primary">▶ 播放</button>
+        <button id="btn-reset">↺ 回到 0</button>
+        <span class="timecode" id="timecode">0.00 / 30.00 s</span>
+        <span class="now" id="nowScene">S1 · 开场</span>
+      </div>
+      <input type="range" id="scrub" min="0" max="30000" step="50" value="0" aria-label="时间轴">
+      <div class="ctl-row">
+        <div class="speed" id="speedRow">
+          <span>速度</span>
+          <button data-speed="0.5">0.5×</button>
+          <button data-speed="1" class="active">1×</button>
+          <button data-speed="2">2×</button>
+        </div>
+        <button id="btn-export">导出当前帧 PNG</button>
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h3>分镜脚本 / Storyboard</h3>
+    <ol id="chapterList"></ol>
+    <p class="hint">空格：播放/暂停 · ←/→：步进 500 ms</p>
+    <p class="hint">URL：?t=毫秒 定格 · ?clean=1 纯净帧（1280×720）· ?diag=1 诊断</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>NOVA BREW · 30 秒产品介绍片 · 1280×720 · Canvas 2D 逐帧</span>
+  <span id="diagFlag"></span>
+</footer>
+
+<script src="film.js"></script>
+</body>
+</html>
