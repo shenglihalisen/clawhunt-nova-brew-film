@@ -39,7 +39,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | ALL CHECKS PASSED (81/81) |
+| `python tools/verify.py` | ALL CHECKS PASSED (83/83) |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 相似度全部 ≥ 0.995 |
 | 时间轴 / 缓动 Python 复算 | `sceneIndexAt` 11 个边界采样点一致；缓动差 < 1e-9 |
 | 确定性截图 | 两次独立加载同一时刻 SHA-256 一致（见 `verification-evidence.json`） |

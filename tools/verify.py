@@ -435,6 +435,19 @@ def main():
 
         check("stability: sceneIndex monotonic and drawAt over 121 frames", b.ev("(function(){var prev=-1;for(var t=0;t<=30000;t+=250){var i=window.__app.sceneIndexAt(t);if(i<prev)return false;prev=i;window.__app.drawAt(t);}return true;})()"))
 
+        # ---- round-3 additions: tokens / film timeline integrity ----
+        tk3 = json.load(open(os.path.join(ROOT, "inputs", "tokens.json"), encoding="utf-8"))
+        film_txt = open(os.path.join(ROOT, "solution", "film.js"), encoding="utf-8").read()
+        film_ch = [(a, int(b), int(c)) for a, b, c in
+                   re.findall(r'\{ id: "(s\d)", name: "[^"]+", start: (\d+), end: (\d+)', film_txt)]
+        tok_ch = [(c["id"], c["start"], c["end"]) for c in tk3["chapters"]]
+        check("tokens and film.js declare identical 5-chapter timeline (0..30000)",
+              tok_ch == film_ch and tok_ch[0][1] == 0 and tok_ch[-1][2] == tk3["duration_ms"]
+              and all(tok_ch[i][2] == tok_ch[i + 1][1] for i in range(len(tok_ch) - 1)), (tok_ch, film_ch))
+        sb_ok3 = all(any(c["id"] == s["id"] and c["start"] <= s["t"] < c["end"] for c in tk3["chapters"])
+                     for s in tk3["storyboard"])
+        check("storyboard samples s1..s5 each fall inside their own chapter", sb_ok3, tk3["storyboard"])
+
     finally:
         b.close()
         srv.shutdown()

@@ -1,7 +1,7 @@
 {
  "task": "nova-brew-film",
- "checks_total": 81,
- "passed": 81,
+ "checks_total": 83,
+ "passed": 83,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "600.0999999999999"
+   "detail": "583.3000000000001"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(633.4000000000001, 633.4000000000001)"
+   "detail": "(583.3000000000001, 583.3000000000001)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 23566.4, 'len': 510946, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 23566.600000000002, 'len': 511110, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
@@ -408,6 +408,16 @@
    "name": "stability: sceneIndex monotonic and drawAt over 121 frames",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "tokens and film.js declare identical 5-chapter timeline (0..30000)",
+   "ok": true,
+   "detail": "([('s1', 0, 4200), ('s2', 4200, 10500), ('s3', 10500, 18000), ('s4', 18000, 24000), ('s5', 24000, 30000)], [('s1', 0, 4200), ('s2', 4200, 10500), ('s3', 10500, 18000), ('s4', 18000, 24000), ('s5', 24000, 30000)])"
+  },
+  {
+   "name": "storyboard samples s1..s5 each fall inside their own chapter",
+   "ok": true,
+   "detail": "[{'id': 's1', 't': 3300}, {'id': 's2', 't': 7000}, {'id': 's3', 't': 14000}, {'id': 's4', 't': 21500}, {'id': 's5', 't': 28000}]"
   }
  ],
  "reference_similarity": 0.9997,
