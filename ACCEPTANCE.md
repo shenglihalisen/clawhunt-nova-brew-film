@@ -15,7 +15,7 @@
 ## 一键复验
 
 ```bash
-python tools/verify.py    # 末行 ALL CHECKS PASSED (79/79)
+python tools/verify.py    # 末行 ALL CHECKS PASSED (81/81)
 ```
 
 ## 内容深度（可核对的事实）
